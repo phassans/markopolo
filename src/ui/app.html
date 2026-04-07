@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>markopolo</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🧭</text></svg>">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+  <style>/* __CSS__ */</style>
+</head>
+<body>
+  <div class="topbar">
+    <button class="sidebar-toggle" id="sidebar-toggle" title="Toggle sidebar">☰</button>
+    <div class="logo" id="logo-home" style="cursor:pointer" title="Home">
+      <span>🧭</span>
+      <span>markopolo</span>
+      <div class="logo-dot"></div>
+    </div>
+    <div class="search-wrap">
+      <svg class="search-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+      <input type="text" class="search-input" id="search-input" placeholder="Search all docs...">
+      <span class="search-kbd">⌘K</span>
+    </div>
+    <div class="topbar-right">
+      <div class="stats-badge" id="stats-badge"></div>
+      <button class="chat-toggle" id="chat-toggle" title="AI Chat" style="display:none">💬</button>
+      <button class="theme-toggle" id="theme-toggle" title="Toggle theme">🌙</button>
+      <div class="actions-wrap" id="actions-wrap" style="position:relative">
+        <button class="topbar-btn" id="actions-toggle" title="Actions">&#9881;&#65039;</button>
+      </div>
+    </div>
+  </div>
+  <div class="connection-banner" id="connection-banner">Connection lost — retrying...</div>
+  <div class="sidebar-overlay" id="sidebar-overlay"></div>
+  <div class="layout">
+    <div class="sidebar" id="sidebar">
+      <div class="sidebar-header">
+        <input type="text" class="sidebar-filter" id="sidebar-filter" placeholder="Filter files...">
+      </div>
+      <div class="sidebar-tree" id="file-list"></div>
+    </div>
+    <div class="content" id="content">
+      <div class="empty-state">
+        <div class="empty-state-icon">🧭</div>
+        <h2>Welcome to markopolo</h2>
+        <p>Select a document from the sidebar to start reading, or press <code>⌘K</code> to search across all your markdown files.</p>
+      </div>
+    </div>
+    <div class="toc-panel" id="toc-panel">
+      <div class="toc-label">On this page</div>
+      <div id="toc-list"></div>
+    </div>
+    <div class="chat-panel" id="chat-panel" style="display:none">
+      <div class="chat-header">
+        <span>AI Chat</span>
+        <button class="chat-clear" id="chat-clear">Clear</button>
+      </div>
+      <div class="chat-messages" id="chat-messages"></div>
+      <div class="chat-input-wrap">
+        <textarea class="chat-input" id="chat-input" placeholder="Ask about your docs..." rows="1"></textarea>
+        <button class="chat-send" id="chat-send" title="Send">→</button>
+      </div>
+    </div>
+  </div>
+  <script>
+    (function() {
+      var saved = localStorage.getItem('markopolo-theme') || 'light';
+      if (saved === 'dark') document.documentElement.setAttribute('data-theme', 'dark');
+      document.getElementById('theme-toggle').textContent = saved === 'dark' ? '☀️' : '🌙';
+    })();
+  </script>
+  <script src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>
+  <script>
+    if (window.mermaid) {
+      var isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+      mermaid.initialize({ startOnLoad: false, theme: isDark ? 'dark' : 'default' });
+    }
+  </script>
+  <script>/* __JS__ */</script>
+</body>
+</html>

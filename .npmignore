@@ -1,0 +1,8 @@
+.env
+.env.*
+.gitignore
+.markopolo/
+test/
+*.tgz
+.DS_Store
+.claude/

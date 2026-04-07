@@ -1,0 +1,58 @@
+{
+  "name": "markopolo",
+  "version": "0.1.0",
+  "description": "Point it at a folder. Your docs become a knowledge base. Marco!",
+  "type": "module",
+  "bin": {
+    "markopolo": "./bin/markopolo.js"
+  },
+  "scripts": {
+    "test": "node --test test/unit/*.test.js test/unit/**/*.test.js test/unit/**/**/*.test.js test/integration/*.test.js",
+    "test:unit": "node --test test/unit/*.test.js test/unit/**/*.test.js test/unit/**/**/*.test.js",
+    "test:integration": "node --test test/integration/*.test.js",
+    "test:legacy": "node test/run.js",
+    "start": "node bin/markopolo.js"
+  },
+  "keywords": [
+    "markdown",
+    "docs",
+    "knowledge-base",
+    "developer-tools",
+    "wiki",
+    "documentation",
+    "ai",
+    "codebase",
+    "search",
+    "cli"
+  ],
+  "license": "MIT",
+  "author": "Pramod",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/pramod/markopolo"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "files": [
+    "bin/",
+    "src/",
+    "README.md",
+    "LICENSE"
+  ],
+  "dependencies": {
+    "@huggingface/transformers": "^3.8.1",
+    "chalk": "^5.3.0",
+    "chokidar": "^3.6.0",
+    "commander": "^12.0.0",
+    "express": "^4.19.0",
+    "fuse.js": "^7.0.0",
+    "glob": "^11.0.0",
+    "gray-matter": "^4.0.3",
+    "highlight.js": "^11.9.0",
+    "marked": "^12.0.0",
+    "marked-highlight": "^2.1.0",
+    "open": "^10.1.0",
+    "ws": "^8.16.0"
+  }
+}
